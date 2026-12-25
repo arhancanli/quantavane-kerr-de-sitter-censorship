@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\providecommand{\texorpdfstring}[2]{#1}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\D}{\Delta}\newcommand{\eps}{\varepsilon}
+\newcommand{\Dc}{\Delta_\chi}\newcommand{\half}{\tfrac12}\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\CH}{\mathcal{CH}_R}\newcommand{\Hp}{\mathcal H^+}\newcommand{\Hc}{\mathcal H_c^+}\newcommand{\M}{\mathcal M}\newcommand{\K}{\mathsf K}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}Quasinormal modes at the Cauchy horizon and linear strong cosmic censorship for rotating de Sitter black holes}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dias, Eperon, Reall and Santos found in 2018, with geometric optics and numerics, that linear scalar waves respect Christodoulou's version of strong cosmic censorship on rotating Kerr--de Sitter black holes, because some quasinormal modes decay slowly. Abylkairov and Bai (24 December 2026) proved for every subextremal, rotating black hole of the family that there are such modes: for all large azimuthal numbers $m$ they belong to the co-rotating equatorial photon orbit and decay at a rate near $\lambda/2$, where the Lyapunov exponent $\lambda$ of the orbit is smaller than the surface gravity $\kappa_-$ of the Cauchy horizon. Perreault (25 December 2026) proved, with computer assistance, the statement on generic smooth data for one value of the cosmological constant and an interval of spins. We prove it for the whole family. The step that we add is a monodromy argument: a quasinormal mode that is smooth at the Cauchy horizon has a frequency on one of two explicit lattices, and the modes above are not on them for large $m$. Hence, outside a subspace of infinite codimension, smooth data for the linear scalar wave equation lead to solutions that are not in $H^1_{\rm loc}$ at the Cauchy horizon. We also give other proofs of the two known steps. In place of Bai's $\lambda<\kappa_+<\kappa_-$, where $\kappa_+$ belongs to the event horizon, we find $\lambda<\kappa_+<(r_-/r_+)\,\kappa_-$. For Myers--Perry--de Sitter black holes with equal spins we prove $\lambda<\kappa_-$ in all odd dimensions $D\ge5$, and results of the same kind as the others in $D=5$. We do not treat the nonlinear Einstein equations, charged black holes or rough data. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+A rotating black hole has a second horizon inside, the Cauchy horizon. Beyond it the initial data no longer determine the solution. Strong cosmic censorship says that generic perturbations destroy this horizon. In the version of Christodoulou \cite{Chr} the perturbed metric should not extend across it with locally square integrable Christoffel symbols. For a linear scalar field $\Phi$ on a fixed black hole this becomes: for generic smooth data $\Phi$ is not in $H^1_{\rm loc}$ at the Cauchy horizon.
+
+With a positive cosmological constant perturbations decay exponentially outside the black hole, and the blue shift at the Cauchy horizon has to compete with this decay. Let $\alpha$ be the infimum of $-\im\omega$ over the quasinormal frequencies $\omega\ne0$ and $\kappa_-$ the surface gravity of the Cauchy horizon. The condition is $\beta:=\alpha/\kappa_-<\half$ \cite{HV,CCDHJ}. Cardoso, Costa, Destounis, Hintz and Jansen \cite{CCDHJ} found that it fails for charged black holes near extremality. Dias, Eperon, Reall and Santos \cite{DERS} found that it holds for rotating black holes, because of modes at the co-rotating photon orbit. Three steps of their argument are not proofs. The frequencies of these modes are taken from geometric optics and compared with numerical ones. That $\beta\le\half$ for them is read off a plot over the parameter space (``we find''). And for the non-smooth part of the mode at the Cauchy horizon they write that ``there is no reason why either of the coefficients in this linear combination should vanish''; Eperon's thesis adds that this ``has not actually been proven'' and ``is an important open problem'' \cite[p.~113]{Ep}. Davey, Dias, Rodgers and Santos \cite{DDRS} call it ``a mystery as to why the quasinormal mode spectrum of Kerr-dS black holes at large $m$ behaves just so as to save'' strong cosmic censorship. For the third step Miguel \cite{Mi} later gave an argument with a WKB expansion, but for these modes the expansion does not see the non-smooth part (Section~\ref{known}). Proofs of these steps became public in the last days of December 2026. Abylkairov \cite{Ab} and Bai \cite{Bai} (both 24 December) proved the first two for every subextremal black hole with $a\ne0$. Perreault \cite{Pe} (25 December) proved all three for one mode, enclosed by a computer, on the black holes with $\Lambda M^2=0.06$ and $0.2571\le a/M\le1.02235$. What this paper adds is the third step for the whole family, and with it the statement on generic data. We also prove the first two steps. Our proofs were found separately and use other arguments, but they were not public before these works, and we claim no priority for them. The reason behind the second step is a chain of two inequalities. Its limiting case near extremality is due to Hod \cite{Hod2}, modes of this kind were constructed for slow rotation by Dyatlov \cite{Dy1}, and the regularity threshold is due to Hintz and Vasy \cite{HV}. For the third step see also the discussion of \cite{Mi} in Section~\ref{known}. The same section gives the details and describes the search and its limits.
+
+\subsection{Results}
+We take units with $L=1$, that is $\Lambda=3$. The Kerr--de Sitter metric with parameters $M>0$, $a>0$ is
+\begin{equation}\label{metric}
+g=-\frac{\D}{\Sigma\,\Xi^2}(dt-a\sin^2\!\theta\,d\varphi)^2+\frac{\Sigma}{\D}dr^2+\frac{\Sigma}{\D_\theta}d\theta^2+\frac{\D_\theta\sin^2\!\theta}{\Sigma\,\Xi^2}\bigl(a\,dt-(r^2+a^2)d\varphi\bigr)^2,
+\end{equation}
+\[\D=(r^2+a^2)(1-r^2)-2Mr,\quad \Xi=1+a^2,\quad \Sigma=r^2+a^2\cos^2\theta,\quad \D_\theta=1+a^2\cos^2\theta .\]
+It is \emph{subextremal} if $\D$ has three simple positive roots $r_-<r_+<r_c$. For $j=-,+,c$ let
+\[\Omega_j=\frac a{r_j^2+a^2},\qquad \kappa_j=\frac{|\D'(r_j)|}{2\,\Xi\,(r_j^2+a^2)} .\]
+$\kappa_j$ is the surface gravity of the Killing field $\partial_t+\Omega_j\partial_\varphi$. A circular equatorial photon orbit at $r=r_s$ has angular velocity $d\varphi/dt=1/b$, where $b=L/E$ is its impact parameter. We call it \emph{co-rotating} if $d\varphi/dt>a/(r_s^2+a^2)$, that is, if it is faster than the frame in which \eqref{metric} is diagonal. Its Lyapunov exponent $\lambda>0$ is the growth rate, $\delta r\sim e^{\lambda t}$, of radial perturbations with the same $b$.
+
+\begin{theorem}\label{A} Every subextremal Kerr--de Sitter black hole with $a>0$ has exactly one co-rotating circular equatorial photon orbit in $r_+<r<r_c$. It satisfies
+\begin{equation}\label{chain}\lambda<\kappa_+<\frac{r_-}{r_+}\,\kappa_- ,\end{equation}
+and, more precisely,
+\begin{equation}\label{quant}\lambda<\kappa_+\Bigl(1-\frac{(r_s-r_+)^2}{3\,r_+^2}\Bigr).\end{equation}
+For Kerr black holes ($\Lambda=0$, $0<a<M$) the bounds on $\lambda$ hold as well, and $\kappa_+=(r_-/r_+)\kappa_-$.
+\end{theorem}
+
+A \emph{quasinormal mode} is a solution $\Phi=e^{-i\omega t+im\varphi}S(\theta)R(r)\ne0$ of $\Box\Phi=0$ in $r_+<r<r_c$, with $\omega\in\C$, $m\in\Z$, that is smooth at the axis and extends smoothly across the future event horizon $\Hp$ and the future cosmological horizon $\Hc$. It then extends to the interior region $r_-<r<r_+$.
+
+\begin{theorem}\label{B} Let a subextremal Kerr--de Sitter black hole with $a>0$ be given, and $b,\lambda$ as in Theorem~\ref{A}. There is $m_0$ such that for every integer $m\ge m_0$ there is a quasinormal mode $\Phi_m$ with
+\begin{equation}\label{omega}\omega_m=\frac mb+(1-i)\frac\lambda2+O\Bigl(\frac1m\Bigr).\end{equation}
+\end{theorem}
+With Theorem~\ref{A} this gives $\beta\le\lambda/(2\kappa_-)<r_-/(2r_+)<\half$. It also gives infinitely many modes with $0<-\im\omega<\kappa_+/2$, for every black hole of the family; this was proved before by Bai \cite{Bai}. So $\alpha<\kappa_+/2$, which is Hod's bound on relaxation times \cite{Hod1}. (The constant functions are modes with $\omega=0$.)
+
+Let $\CH$ be the part of the Cauchy horizon $r=r_-$ that begins at the future timelike infinity $i^+$ of the exterior region. Near it, a mode is a combination of a smooth function and one that behaves like $(r-r_-)^p$, $p=i(\omega-m\Omega_-)/\kappa_-$.
+
+\begin{theorem}\label{Cc} Let $\Phi$ be a quasinormal mode, with any $\omega\in\C$, $m\in\Z$, of a subextremal Kerr--de Sitter black hole with $a>0$. If $\Phi$ extends smoothly across $\CH$, then one of the following two numbers is an integer:
+\begin{equation}\label{lattice}\frac{i\,(\omega-m\Omega_+)}{\kappa_+},\qquad\quad i\,\Bigl(\frac{\omega-m\Omega_-}{\kappa_-}+\frac{\omega-m\Omega_c}{\kappa_c}\Bigr).\end{equation}
+For the modes of Theorem~\ref{B} none of them is an integer if $m$ is large.
+\end{theorem}
+So for each $m$ there are only two exceptional lattices of frequencies,
+\[\omega=m\Omega_+-iN\kappa_+\qquad\text{and}\qquad \omega=\frac{m(\kappa_c\Omega_-+\kappa_-\Omega_c)-iN\kappa_-\kappa_c}{\kappa_-+\kappa_c},\qquad N\in\Z .\]
+For $m\ne0$ a mode on them has one of two prescribed real parts, which is an exceptional situation. The theorem does not say that such modes exist or are smooth. The constant function, $m=\omega=0$, lies on both lattices and is smooth, so an exception is necessary. The proof needs that the field is massless: for a general mass the solutions of the radial equation branch at $r=\infty$, and the argument fails.
+
+Now let $\M$ be a globally hyperbolic region of the maximally extended spacetime that is invariant under the flow of $\partial_t$, contains the exterior region and the region $r_-<r<r_+$ inside the black hole, and has $\CH$ in its future boundary. Let $\Sigma$ be a smooth spacelike Cauchy surface of $\M$ that crosses $\Hp$ and $\Hc$ (not to be confused with the function $\Sigma$ in \eqref{metric}). A function $\Phi$ on $\M$ is \emph{in $H^1_{\rm loc}$ at} an open set $O\subset\CH$ if every point of $O$ has a neighbourhood $V$ in $\{r\ge r_-\}$ such that $\Phi$ and its first derivatives, in coordinates that are regular at $\CH$, are square integrable on $V\cap\{r>r_-\}$.
+
+\begin{corollary}\label{scc} Let $O$ be a nonempty open subset of $\CH$. The smooth data on $\Sigma$ for which the solution of $\Box\Phi=0$ is in $H^1_{\rm loc}$ at $O$ form a linear subspace $G$ of infinite codimension, and $G$ is of first category in the space of smooth data. There are $m_0$ and smooth data $d_m$, $m\ge m_0$, whose solutions are equal to $\Phi_m$ near some point of $O$. For all smooth data $d$ and all $m\ge m_0$ one has $d+\eps\,d_m\in G$ for at most one $\eps\in\C$. The same holds for real data and real $\eps$, with $\re d_m$.
+\end{corollary}
+Taking a countable base of sets $O$ one sees that for all smooth data outside a set of first category the solution is not in $H^1$ near any point of $\CH$. In this sense, for linear, massless scalar waves with smooth data, Christodoulou's version of strong cosmic censorship holds on every rotating subextremal Kerr--de Sitter black hole. That one bad mode is enough for generic data is an argument of \cite{DERS}; Perreault \cite{Pe} writes it out in full and notes that it uses only a mode with $m\ne0$, $0<-\im\omega<\kappa_-/2$ and a non-smooth part. The corollary says nothing about a single given solution, and it gives no rate.
+
+In higher dimensions we consider the black holes of Myers--Perry--de Sitter type \cite{GLPP} in $D=2n+3$ dimensions with equal spins, in the form of \cite{DDRS}. The surface gravities are $\kappa_j=|f'(r_j)|/(2\sqrt{h(r_j)})$, with $f$, $h$ and $\Omega$ from \eqref{mp}, $\Omega_j=\Omega(r_j)$, and the photon orbits run along the fibres of $S^{2n+1}\to\C P^n$.
+
+\begin{theorem}\label{E} Let $n\ge1$, $D=2n+3$. For every subextremal Myers--Perry--de Sitter black hole with equal spins, $a>0$:
+
+(a) there is exactly one co-rotating circular photon orbit along the fibres in $r_+<r<r_c$, and $\lambda<\kappa_-$;
+
+(b) for all large $m$ there are quasinormal modes, with the angular dependence of the fibre charge $m$ and total angular momentum $\ell=m$, and
+\begin{equation}\label{omegan}\omega_m=\frac mb+(\sqrt{2n}-i)\frac\lambda2+O\Bigl(\frac1m\Bigr);\end{equation}
+
+(c) for $D=5$ one has $\lambda<\kappa_+<(r_-/r_+)^2\kappa_-$. A quasinormal mode with fibre charge $m$ that extends smoothly across $\CH$ satisfies $\frac i2\sum_{j=-,+,c}(\omega-m\Omega_j)/\kappa_j\in\Z$. The modes of (b) do not satisfy it for large $m$, and Corollary~\ref{scc} holds.
+\end{theorem}
+For $D\ge7$ we do not know whether the non-smooth part of the modes in (b) can vanish. The inequality $\lambda<\kappa_+$ for $D\ge7$ is supported by numerical evidence only (Section~\ref{sec:num}).
+
+\subsection{What was known}\label{known}
+\emph{December 2026.} On 23 December the question whether every subextremal Kerr--de Sitter black hole with $a\ne0$ has scalar modes with $0<-\im\omega<\kappa_-/2$ was posed as a problem at Physics Commons \cite{PC}. \emph{Abylkairov} \cite{Ab} answered it on 24 December with a proof of $\lambda<\kappa_-$ and of exact modes
+\[\omega=\frac mb+\lambda\bigl(j'+\half-i(j+\half)\bigr)+O\Bigl(\frac1m\Bigr)\]
+for all integers $j,j'\ge0$ and all $m$ above a bound that depends on $j$, $j'$ and the black hole. Theorem~\ref{B} is the case $j=j'=0$. \emph{Bai} \cite{Bai} answered it some fifty minutes later with a proof of $\lambda<\kappa_+<\kappa_-$, by an exact formula for $\lambda/\kappa_+$ as a product of three factors below $1$, and of the modes of Theorem~\ref{B} with the error $O(m^{-1/5})$. So the inequalities $\lambda<\kappa_-$ (both) and $\lambda<\kappa_+$ (Bai), and Theorem~\ref{B}, are due to them; Theorem~\ref{A} is sharper by the factor $r_-/r_+$ and by \eqref{quant}. Both say that generic data and the non-smooth part at the Cauchy horizon are not treated. \emph{Perreault} \cite{Pe} proved on 25 December, for $\Lambda M^2=0.06$ and every $a/M$ in $[0.2571,1.02235]$, that there is a mode with $m=2$, $0.0046<-\im\omega/\kappa_-<0.4945$ and a non-smooth part at $\CH$, and that for smooth data outside a meagre set the solution is not in $H^1$ near any point of a part of $\CH$. The mode is enclosed with interval arithmetic. This is Corollary~\ref{scc} for these black holes, without the statement on codimension; Perreault shows in addition that the exceptional data are Haar null. Two further preprints of Perreault announce results of the same kind, also computer-assisted, for linearized gravitational perturbations \cite{Pe2} and for electromagnetic fields \cite{Pe1}, on intervals of the spin at the same $\Lambda M^2$ and on small rectangles in the plane of $a/M$ and $\Lambda M^2$. We read \cite{Ab} in full, of \cite{Bai,Pe} the main parts, of \cite{Pe2,Pe1} the statements, and we have run none of their programs.
+
+\emph{Dias, Eperon, Reall and Santos} \cite{DERS} (2018) proposed the statement of Corollary~\ref{scc} and gave the criterion $\beta<\half$, the formulas for $b$ and $\lambda$, and the step from one mode to generic data. They support $\lambda\le\kappa_-$ by a plot, and the frequencies by numerical computation of modes. They treat linearized gravitational perturbations in the same way, which we do not. \emph{Rahman, Chakraborty, SenGupta and Sen} \cite{RCSS} (2019) computed $\beta$ from the photon orbit for rotating black holes with equal spins in dimensions $4$, $5$ and $6$; it is below $\half$ in all their plots. \emph{Davey, Dias, Rodgers and Santos} \cite{DDRS} treated scalar waves in the case of Theorem~\ref{E} with the methods of \cite{DERS}.
+
+\emph{Miguel} \cite{Mi} (2021) found numerically that the lowest exterior quasinormal frequencies of generic Reissner--Nordstr\"om--de Sitter black holes are not interior ones, and concluded from a WKB expansion in $r_-<r<r_+$ that the co-rotating modes of Kerr--de Sitter also keep a non-smooth part at $\CH$; for the modes of Theorem~\ref{B} with $m$ large, Theorem~\ref{Cc} confirms this conclusion. In (67) of \cite{Mi} the positive root $l\sqrt{U_0}$, $l=m$, is matched to $\omega-m\Omega_-$ at $\CH$, but by (62) of the same paper the real part of $\omega-m\Omega_-$ is negative for these modes, so to leading order we find the limit $-(\omega-m\Omega_-)$. With this sign the expansion leads to the smooth solution and does not determine the coefficient of the non-smooth one, which is very small in Table~\ref{tab}. The proof of Theorem~\ref{Cc} does not use an expansion.
+
+\emph{Hod} studied the limit $r_-\to r_+$. For near-extremal, rapidly rotating Kerr--Newman--de Sitter black holes Hod derived $-\im\omega=\kappa_+(k+\half)$, $k=0,1,\dots$, in the eikonal regime, to leading order in the distance from extremality \cite{Hod2}. This is the limiting case $\lambda/\kappa_+\to1$ of Theorem~\ref{A}. For near-extremal Kerr black holes see \cite{Gr,Hod3}; that the rate of the co-rotating orbit of Kerr decreases with $a$ is the subject of \cite{Hod4}. The bound $-\im\omega\le\kappa_+/2$ for the least damped mode is a conjecture of Hod \cite{Hod1}. Konoplya and Zhidenko \cite{KZ} tested it numerically for spherical black holes and noted the relation to censorship. In the language of chaos $\lambda\le\kappa_+$ is the bound of Maldacena, Shenker and Stanford \cite{MSS}. It is violated by photon orbits of some black holes, for example near extremal charge \cite{BGM}; Gallo and M\"adler \cite{GM} prove other bounds for static, spherical black holes and call a general proof for rotating ones intriguing. A plot in \cite{Gi} shows $\lambda<\kappa_+$ for the co-rotating orbit in Kerr. For massive or charged particles see \cite{PG,LL}. For Kerr the relation $\kappa_+r_+=\kappa_-r_-$ is well known \cite{CLZ}.
+
+\emph{Quasinormal modes.} For slow rotation Dyatlov \cite{Dy1} described all high-frequency modes in strips, with full expansions, and for parameters near the Schwarzschild--de Sitter and the subextremal Kerr cases Dyatlov proved, under a pinching condition that fails near extremality, a Weyl law for modes in a strip \cite{Dy2}. The same paper computes the expansion rates at the two equatorial orbits of near-extremal Kerr; for the co-rotating one the rate agrees with $\kappa_+$ to leading order \cite[Prop.~3.9]{Dy2}. Li \cite{Li} studies equatorial modes for slow rotation. For $n\ge1$, $a/M\le1-\eps$ and $\Lambda M^2$ small, depending on $\eps$ and $n$, Hintz \cite[Theorem~1.1]{Hi0} found a mode of another kind, close to $-in\sqrt{\Lambda/3}$. In that range $M\kappa_-$ has a positive lower bound. So the existence of modes with $0<-\im\omega<\kappa_-/2$ was known there, as Bai \cite{Bai} points out. For the full subextremal range Petersen and Vasy \cite{PV} proved expansions in modes, and Hintz \cite{Hi} mode stability; together they give $\alpha>0$. For the full range Theorem~\ref{B} is due to Abylkairov \cite{Ab} and Bai \cite{Bai}; we give another elementary proof. Palomino Ylla, Takagi, Yoo and Ishibashi \cite{YTYI} derive the eikonal frequencies near a circular equatorial photon orbit of a rotating black hole from the Penrose limit. The equations go back to \cite{STU}, where they are brought to the form of Heun's equation. Monodromy arguments for black holes are not new either \cite{CLMR,NMLC}.
+
+\emph{Regularity.} That the threshold is $H^{1/2+\beta}$ is due to Hintz and Vasy \cite{HV}. For data that are only of finite energy the instability holds without any condition on modes \cite{DS}. Here all data are smooth.
+
+Apart from these works, and from the argument of \cite{Mi} for the last part of Theorem~\ref{Cc}, we have not found an earlier proof of Theorems~\ref{Cc} and \ref{E}, or of Corollary~\ref{scc} for other black holes than those of \cite{Pe}. We make no claim of priority. The search, on 23, 24 and 26 December 2026: the problems, solutions and reviews at Physics Commons since 1 December by title; repositories, issues and pull requests at GitHub, and the records registered at DataCite since 15 October, by keywords; the 522 papers that INSPIRE lists as citing one or more of 15 papers, among them \cite{DERS,CCDHJ,DDRS,HV,DS,Dy1,Dy2,PV}, filtered by title and abstract; INSPIRE again for Lyapunov exponents and surface gravities; recent arXiv listings by title; and DataCite with Zenodo, HAL, GitHub and hexagonmath.org by keywords. OSF refused our requests and was not searched, and neither were ResearchGate, Semantic Scholar, Google Scholar and MathOverflow. The paper of Roussev \cite{Ro}, on Lyapunov exponents and modes of these black holes in the eikonal limit, was not accessible to us; we saw only its abstract and its list of references. Two notes of Garman \cite{Ga} give certified numerical enclosures of single dipole modes, one for a Kerr--Newman--de Sitter family where $\beta$ crosses $\half$, one for Kerr--de Sitter near the Nariai limit.
+
+\subsection{What is not claimed}
+The results are about the \emph{linear, massless scalar} wave equation on a \emph{fixed} black hole. They do not prove strong cosmic censorship for the Einstein equations, not even for small perturbations. They say nothing about continuous extensions across the Cauchy horizon. We do not treat gravitational or electromagnetic waves, although the geometric optics limit is the same \cite{DERS}; for computer-assisted results on intervals of the spin see \cite{Pe2,Pe1}. For charged black holes numerical work finds that the conclusion fails near extremality, without rotation \cite{CCDHJ} and also with rotation if the charge dominates \cite{CM,DDG,SGC}. Without rotation there are computer-assisted proofs of this failure, for one black hole \cite{Ne} and for an open set of black holes \cite{Pe0}. The black holes of this paper have no charge. Massive fields are not treated. We do not claim that the co-rotating equatorial orbit is the slowest one, nor any bound for the other photon orbits. The number $m_0$ is not explicit, it depends on the black hole, and nothing is uniform near extremality. Theorem~\ref{B} needs $\Lambda>0$; for Kerr only Theorem~\ref{A} is stated.
+
+\section{The inequality}
+\subsection{The orbit}
+The null directions tangent to an equatorial circle of radius $r\in(r_+,r_c)$ are, by \eqref{metric}, $(r^2+a^2)d\varphi-a\,dt=\pm\sqrt\D\,(dt-a\,d\varphi)$. Hence $d\varphi/dt=(a\pm\sqrt\D)/(r^2+a^2\pm a\sqrt\D)$, and the upper sign is the case $d\varphi/dt>a/(r^2+a^2)$. For it
+\[\frac{dt}{d\varphi}=a+c(r),\qquad c(r)=\frac{r^2}{a+\sqrt{\D(r)}} .\]
+An equatorial null geodesic with $E=1$, $L=b=a+c$ satisfies, with a rescaled affine parameter,
+\begin{equation}\label{geo}(r^2\dot r)^2=P(r):=(r^2-ac)^2-c^2\D,\qquad r^2\,\dot t=\Xi\Bigl[\frac{(r^2+a^2)(r^2-ac)}\D+ac\Bigr].\end{equation}
+Circular geodesics are double zeros of $P$. For $c>0$
+\begin{equation}\label{fac}P=\bigl(a+\sqrt\D\bigr)\bigl(c(r)-c\bigr)\bigl(r^2-ac+c\sqrt\D\bigr).\end{equation}
+At $r_+$ and $r_c$ the function $\sqrt\D$ vanishes and rises into the interval with infinite slope. So $c(r)$ has a minimum $c=c(r_s)>0$ at an interior point $r_s$. As $c<c(r_+)=r_+^2/a$,
+\begin{equation}\label{ac}0<ac<r_+^2<r_s^2 .\end{equation}
+Let $b=a+c$ from now on. By \eqref{fac} $P$ has a double zero at $r_s$. The terms $a^2c^2$ in $P$ cancel, and $P$ has no term in $r^3$. With $B:=\sqrt{1+c^2}$ this leaves
+\begin{equation}\label{P}P=B^2\,r\,(r-r_s)^2(r+2r_s),\qquad 3B^2r_s^2=2ac+c^2-a^2c^2,\qquad Mc^2=B^2r_s^3 .\end{equation}
+\emph{Uniqueness.} Let $r_1$ be any critical point of $c(r)$ and $c_1=c(r_1)$. Then $r_1^2-ac_1=c_1\sqrt{\D(r_1)}>0$, so \eqref{fac} and \eqref{P} hold with $c_1,r_1$ in place of $c,r_s$. So $P>0$ beside $r_1$, and $r_1$ is a strict local minimum of $c(r)$. Two strict local minima would have a critical point between them that is not one. So $r_s$ is the only critical point.
+
+\emph{Lyapunov exponent.} By \eqref{P} $\dot r=\sqrt3B(r-r_s)/r_s$ to first order. At $r_s$ one has $\D=(r_s^2-ac)^2/c^2$, and \eqref{geo} gives $\dot t=\Xi\,cb/(r_s^2-ac)$. Hence
+\begin{equation}\label{lambda}\lambda=\frac{\sqrt3\,B\,(r_s^2-ac)}{\Xi\,r_s\,c\,b} .\end{equation}
+
+\subsection{\texorpdfstring{$\lambda<\kappa_+$}{lambda < kappa+}}
+Put
+\[y=\frac{r_+}{r_s}\in(0,1),\quad w=\sqrt{y^2+2y},\quad A=\frac{ac}{r_s^2}\in(0,1),\quad u=\frac{r_s^2}{c^2}>0,\quad q=1+y+Bw .\]
+Let $g=r^2-ac$ and $S=B(r_s-r)\sqrt{r(r+2r_s)}$. By \eqref{P} $c^2\D=g^2-S^2$. At $r_+$ we have $g>0$ by \eqref{ac} and $S>0$, so $g=S$, which reads
+\begin{equation}\label{A1}A=y^2-(1-y)Bw=1-(1-y)\,q .\end{equation}
+Differentiating $c^2\D=g^2-S^2$ at $r_+$ gives $c^2\D'(r_+)=2S(2r_+-S')=2Br_s^3(1-y)\,[\,2yw+B(2y^2+2y-1)]$. With $a^2=A^2ur_s^2$ and $cb=c^2(1+uA)$ we get
+\begin{equation}\label{two}\Xi\kappa_+=\frac{Br_s(1-y)\,[\,2yw+B(2y^2+2y-1)]}{c^2\,(y^2+uA^2)},\qquad \Xi\lambda=\frac{\sqrt3\,Br_s(1-A)}{c^2(1+uA)} .\end{equation}
+Let $H=w\,[\,2yw+B(2y^2+2y-1)]=(1-y)+q\,(2y^2+2y-1)$. Since $1-A=(1-y)q$,
+\begin{equation}\label{ratio}1-\frac\lambda{\kappa_+}=\frac{[H-\sqrt3\,qwy^2]+uA\,[H-\sqrt3\,qwA]}{H\,(1+uA)} .\end{equation}
+Now $\sqrt3\,w\le\half(w^2+3)=\half(y^2+2y+3)$. Inserting this and \eqref{A1}, one finds that the two brackets are at least $(1-y)T_1$ and $(1-y)T_2$ with
+\[T_1=1+\tfrac q2\,(y^3+3y^2+2y-2),\qquad T_2=1+\tfrac q2\,\bigl[q\,(y^2+2y+3)-(3y+5)\bigr].\]
+Two facts are left. From $A>0$ we have $(1-y)q<1$. From $B\ge1$ we have $q\ge1+y+w$. Together $(1-y)(1+y+w)<1$, that is $(1-y)w<y^2$. Squaring, $y^4-(1-y)^2(y^2+2y)=y(3y-2)>0$. So $y>\frac23$, and then $w>\frac43$ and $q>3$. For $y>\frac23$ the cubic in $T_1$ is positive, so $T_1>1$. As $q>3$, the square bracket in $T_2$ is larger than $3y^2+3y+4>0$, so $T_2>1$. By \eqref{ratio} $1-\lambda/\kappa_+>(1-y)/H>0$. Finally $(1-y)H<(1-y)^2+2y^2+2y-1=3y^2$, since $(1-y)q<1$ and $2y^2+2y-1>0$. So $1-\lambda/\kappa_+>(1-y)^2/(3y^2)$, which is \eqref{quant}.
+
+For Kerr replace $\D$ by $r^2-2Mr+a^2$, $r_c$ by $\infty$, $\Xi$ and $B$ by $1$; \eqref{P} becomes $3r_s^2=2ac+c^2$, $Mc^2=r_s^3$. The argument uses only $B\ge1$, so it applies without change.
+
+\subsection{\texorpdfstring{$\kappa_+<(r_-/r_+)\kappa_-$}{kappa+ < (r-/r+) kappa-}}
+$\D$ has no term in $r^3$, so its fourth root is $r_0=-(r_-+r_++r_c)$ and $\D=-(r-r_-)(r-r_+)(r-r_c)(r-r_0)$. With $N(r)=(r_c-r)(r-r_0)$ we have $|\D'(r_\pm)|=(r_+-r_-)N(r_\pm)$, and $N'(r)=-(2r+r_-+r_+)<0$ for $r>0$. Hence
+\[\frac{\kappa_+}{\kappa_-}=\frac{N(r_+)}{N(r_-)}\cdot\frac{r_-^2+a^2}{r_+^2+a^2}<\frac{r_-^2+a^2}{r_+^2+a^2} .\]
+Comparing the coefficients of $\D$ we find
+\begin{equation}\label{a2}a^2=r_-r_+\bigl[1-a^2+r_-r_+-(r_-+r_+)^2\bigr]<r_-r_+ ,\end{equation}
+and $a<1$, since $a^2<r_-r_+$ and $\D<0$ for $r\ge1$. The last quotient increases with $a^2$, and at $a^2=r_-r_+$ it is $r_-/r_+$. For Kerr $N$ is replaced by $1$ and $a^2=r_-r_+$, which gives equality. This proves Theorem~\ref{A}.\qed
+
+\begin{remark} Theorem~\ref{A} is about the co-rotating orbit only. For the counter-rotating one $\lambda>\kappa_-$ occurs: when $r_-\to r_+$, $\kappa_-$ tends to $0$ and its $\lambda$ does not. For censorship one family of modes is enough. The bound $r_-/(2r_+)$ for $\beta$ tends to $\half$ only in the extremal limit, and to $0$ for $a\to0$.\end{remark}
+
+\section{Quasinormal modes at the orbit}\label{sec:modes}
+\subsection{Separation}
+Let $\chi=a\cos\theta$, $\sigma=a^2-\chi^2$, $\Dc=\sigma(1+\chi^2)$ and $W(r)=\Xi\,(\omega(r^2+a^2)-am)$. Then $\Box\Phi=0$ for $\Phi=e^{-i\omega t+im\varphi}S(\chi)R(r)$ is equivalent to
+\begin{equation}\label{ang}(\Dc S')'-\frac{\Xi^2(am-\sigma\omega)^2}{\Dc}\,S+\K S=0,\end{equation}
+\begin{equation}\label{rad}\D(\D R')'+(W^2-\K\D)R=0\end{equation}
+with a separation constant $\K$. We use $dr_*=\Xi(r^2+a^2)dr/\D$. The coordinates $t+r_*$, $\varphi+\int a\Xi\,dr/\D$ are regular at $\Hp$, and $t-r_*$, $\varphi-\int a\Xi\,dr/\D$ are regular at $\Hc$ and at $\CH$. In them the mode contains the factor $R\,e^{i\int W/\D}$, respectively $R\,e^{-i\int W/\D}$. Put
+\begin{equation}\label{sig}\sigma_j=\frac{W(r_j)}{\D'(r_j)},\qquad\text{so that}\quad \sigma_-=-\frac{\omega-m\Omega_-}{2\kappa_-},\quad\sigma_+=\frac{\omega-m\Omega_+}{2\kappa_+},\quad\sigma_c=-\frac{\omega-m\Omega_c}{2\kappa_c} .\end{equation}
+At each simple zero $r_j$ of $\D$ the exponents of \eqref{rad} are $\pm i\sigma_j$. The solutions that are smooth at $\Hp$, $\Hc$ and $\CH$ are those of the form $(r-r_j)^{\rho_j}\times$(analytic at $r_j$) with
+\begin{equation}\label{rho}\rho_+=-i\sigma_+,\qquad\rho_c=i\sigma_c,\qquad\rho_-=i\sigma_- .\end{equation}
+
+\subsection{The angular equation}
+Set $\omega=m/b+\nu$ with $|\nu|\le C_1$; the constants $C_1,C_2,\dots$ do not depend on $m$. Let $\theta_0=\sqrt3\,\Xi Br_s/b$.
+\begin{lemma}\label{angular} There is $C_2$ such that for large $m$ equation \eqref{ang} has exactly one eigenvalue $\K$ with $|\K-\Xi^2(m-a\omega)^2-\theta_0m|<C_2$. It is simple, and
+\[\K=\Xi^2(m-a\omega)^2+\theta_0m+k_0(\nu,m)\]
+with $k_0$ holomorphic in $\nu$ and $|k_0|\le C_2$. The eigenfunction is smooth on the sphere.
+\end{lemma}
+\begin{proof} A calculation gives
+\begin{equation}\label{U}U_\nu:=\frac{\Xi^2(am-\sigma\omega)^2}{\Dc}-\Xi^2(m-a\omega)^2=\frac{\Xi^2\chi^2}{\Dc}\bigl[2a(m-a\omega)\omega+\omega^2\chi^2+(m-a\omega)^2(1-a^2+\chi^2)\bigr].\end{equation}
+Let $T_\nu S=-(\Dc S')'+U_\nu S$ on $(-a,a)$, with the form domain $\int\Dc|S'|^2+(1+m^2/\Dc)|S|^2<\infty$. For $\nu=0$ we have $m-a\omega=mc/b$, and the bracket is at least $C_3^{-1}m^2$ because $a<1$. So $U_0=m^2\Dc p^2$, where $\Dc p$ is smooth and odd on $[-a,a]$ and has the sign of $\chi$. By \eqref{P} the coefficient of $\chi^2$ in $U_0$ at $\chi=0$ is $3\Xi^2B^2r_s^2m^2/(a^2b^2)$, so $(\Dc p)'(0)=\theta_0$. The function $S_0=\exp(-m\int_0^\chi p)$ behaves like $(a-|\chi|)^{m/2}$ at the ends and satisfies
+\[T_0S_0=m(\Dc p)'S_0,\qquad(\Dc p)'=\theta_0+O(\chi^2).\]
+It is concentrated at $|\chi|\sim m^{-1/2}$, so $\|(T_0-\theta_0m)S_0\|\le C\|S_0\|$, and $T_0$ has an eigenvalue in $\theta_0m+O(1)$. The other eigenvalues are larger than $2\theta_0m$ for large $m$: on $(0,a)$ the positive function $v=\chi S_0^{5/6}$ satisfies
+\[\frac{T_0v}v=\frac{11}{36}\,m^2\Dc p^2+\frac{5m}6\Bigl[(\Dc p)'+\frac{2\Dc p}\chi\Bigr]-\frac{\Dc'}\chi\ \ge\ \tfrac52\theta_0m-C .\]
+So the eigenvalues of $T_0$ on $(0,a)$ with $S(0)=0$ are at least $\frac52\theta_0m-C$. These are the eigenvalues with odd eigenfunctions, and by Sturm's oscillation theorem the lowest of them is the second eigenvalue of $T_0$.
+
+The bracket in \eqref{U} is $m^2$ times a quadratic polynomial in $\nu/m$. Hence $|U_\nu-U_0|\le(C_4/m)U_0$, and $T_\nu=T_0^{1/2}(1+Y_\nu)T_0^{1/2}$ with $\|Y_\nu\|\le C_4/m$. On the circle $|z-\theta_0m|=C_2$ the norm of $T_0^{1/2}(T_0-z)^{-1}T_0^{1/2}$ is the largest value of $E/|E-z|$ over the eigenvalues $E$ of $T_0$. It is at most $4\theta_0m/C_2+3$ if $C_2$ and $m$ are large. If moreover $C_2>8C_4\theta_0$, its product with $C_4/m$ is less than $1$ for large $m$. So the circle is in the resolvent set of $T_\nu$ for all $|\nu|\le C_1$, and the spectral projection for its interior is holomorphic in $\nu$ and has rank one. This gives $k_0$. The eigenfunction is in the form domain, so it is $(a-|\chi|)^{m/2}$ times an analytic function at the poles.
+\end{proof}
+By Cauchy's estimate $|\partial_\nu k_0|\le C$ for $|\nu|\le C_1/2$.
+
+\subsection{The radial equation}
+As $W=\Xi(m/b)g+\Xi\nu(r^2+a^2)$, Lemma~\ref{angular} gives $W^2-\K\D=(\Xi m/b)^2P+m\,q_1+q_0$ with
+\[q_1=\frac{2\Xi^2\nu}b\bigl(g\,(r^2+a^2)+ac\,\D\bigr)-\theta_0\D,\qquad q_0=\Xi^2\nu^2\bigl((r^2+a^2)^2-a^2\D\bigr)-k_0\D .\]
+Write $R=\exp(i\int y\,dr/\D)$. Then \eqref{rad} becomes $i\D y'-y^2+W^2-\K\D=0$. The function
+\[Y_0=\frac{\Xi B}b\,(r-r_s)\sqrt{r(r+2r_s)}\]
+is analytic near $[r_+,r_c]$, satisfies $Y_0^2=(\Xi/b)^2P$ and \emph{changes sign at} $r_s$. Put $y=mY_0+y_1+z$. The terms of order $m$ vanish if
+\begin{equation}\label{y1}2Y_0y_1=i\D Y_0'+q_1 .\end{equation}
+There is a solution $y_1$ analytic at $r_s$ if and only if the right side vanishes there. We have $Y_0'(r_s)=\theta_0$, and at $r_s$, where $\D=g^2/c^2$, $g(r^2+a^2)+ac\D=g\,r_s^2b/c$. So the condition is
+\begin{equation}\label{nu0}\nu=\nu_0:=(1-i)\frac{\theta_0\,g(r_s)}{2\Xi^2c\,r_s^2}=(1-i)\frac\lambda2\end{equation}
+by \eqref{lambda}. Fix $y_1$ by \eqref{y1} with $\nu=\nu_0$ and let $\nu=\nu_0+\eps/m$. The remaining equation is
+\begin{equation}\label{z}i\D z'-2(mY_0+y_1)z=-(N+\eps e-z^2),\quad N=i\D y_1'-y_1^2+q_0,\quad e=\frac{2\Xi^2}b\bigl(g\,(r^2+a^2)+ac\,\D\bigr).\end{equation}
+$N$ is bounded, depends on $\eps$ through $\nu$ with Lipschitz constant $O(1/m)$, and $e(r_s)>0$.
+
+\emph{A contour.} On $(r_+,r_c)$ the function $\phi(r)=\int_{r_s}^rY_0/\D$ is nonnegative. It has a nondegenerate minimum at $r_s$ and increases to $+\infty$ towards both ends, where $\phi=-k\log|r-r_j|+$(analytic), $k>0$. So $e^{-\phi/k}$ is an analytic coordinate near $r_j$, and $\sqrt\phi$ (with a change of sign at $r_s$) is one near $r_s$. Therefore, for a small fixed $\vartheta>0$, the equation $\phi(r)=\tau e^{i\vartheta}$, $\tau\ge0$, defines two curves that start at $r_s$ and spiral into $r_+$ and $r_c$. Together they form a smooth curve $\Gamma$ (on the universal cover near the ends). Let
+\[\mathcal E=\exp\Bigl(2i\int_{r_s}^r\frac{mY_0+y_1}\D\,dr\Bigr).\]
+On $\Gamma$ we have $dr/\D=e^{i\vartheta}d\tau/Y_0$ and $|Y_0|^{-1}\le C(1+\tau^{-1/2})$, hence for $\tau'>\tau$ on the same branch
+\begin{equation}\label{decay}\Bigl|\frac{\mathcal E(\tau')}{\mathcal E(\tau)}\Bigr|\le C\,e^{-(2m\sin\vartheta-C)(\tau'-\tau)} .\end{equation}
+\emph{Fixed point.} Equation \eqref{z} is $(z\mathcal E)'=i(N+\eps e-z^2)\mathcal E/\D$. We look for a bounded $z$ on $\Gamma$. On each of the two branches it must satisfy
+\begin{equation}\label{fix}z(\tau)=-\frac i{\mathcal E(\tau)}\int_\tau^\infty(N+\eps e-z^2)\,\mathcal E\,\frac{dr}\D ,\end{equation}
+and the two values at $r_s$ agree if and only if
+\begin{equation}\label{match}\int_\Gamma(N+\eps e-z^2)\,\mathcal E\,\frac{dr}\D=0 .\end{equation}
+By \eqref{decay} the integral in \eqref{fix}, divided by $\mathcal E(\tau)$, is at most $Cm^{-1/2}\sup|N+\eps e-z^2|$. By Laplace's method $\int_\Gamma e\,\mathcal E\,dr/\D=\gamma m^{-1/2}(1+o(1))$ with $\gamma\ne0$, because $e(r_s)\ne0$ and $\phi''(r_s)>0$. Given $(z,\eps)$ with $\sup|z|\le C_5m^{-1/2}$, $|\eps|\le C_5$, compute a new $\eps$ from \eqref{match}, with the old pair in $N$ and $z^2$, and then a new $z$ from \eqref{fix} with the new $\eps$ in the term $\eps e$. If $C_5$ is large and then $m$ is large, this maps the set into itself. In the norm $\max(|\eps|,m^{1/2}\sup|z|)$ it is a contraction with constant $O(1/m)$, since $N$ and $z^2$ change by $O(1/m)$. The fixed point gives a solution $z$ of \eqref{z}, analytic near $\Gamma$, with $|z|\le C_5m^{-1/2}$, and $\omega=m/b+\nu_0+O(1/m)$.
+
+\emph{Boundary conditions.} We have $R=\alpha(r-r_+)^{i\sigma_+}h_1+\beta(r-r_+)^{-i\sigma_+}h_2$ with $h_1,h_2$ analytic and nonzero at $r_+$. By \eqref{ac} $W(r_+)=(\Xi m/b)\,g(r_+)+O(1)$ with $g(r_+)>0$, so $\re\sigma_+\ge m/C$, while $\im\sigma_+$ is bounded. On $\Gamma$ the argument of $r-r_+$ tends to $-\infty$ with $\log(r-r_+)=-\tau e^{i\vartheta}/k+O(1)$. So if $\alpha\ne0$, the first term dominates for large $m$, and $y=\D R'/(iR)$ tends to $\D'(r_+)\sigma_+=W(r_+)$. But $Y_0(r_+)=-\Xi g(r_+)/b$, so $y=mY_0+O(1)$ stays at a bounded distance from $-W(r_+)$. Hence $\alpha=0$, and $\rho_+=-i\sigma_+$ as in \eqref{rho}. At $r_c$ we have $Y_0>0$, $\D'<0$, and the same argument leaves the exponent $i\sigma_c$. So $\Phi_m$ is a quasinormal mode. This proves Theorem~\ref{B}.\qed
+
+\begin{remark} The term $\lambda/2$ in $\re\omega$ is the zero-point energy of the oscillation across the equatorial plane: by \eqref{nu0} its frequency is equal to $\lambda$.\end{remark}
+
+\section{Smoothness at the Cauchy horizon}
+\subsection{Proof of Theorem~\ref{Cc}}
+Let $\Phi$ be a mode with separation constant $\K\in\C$, and suppose that it extends smoothly across $\CH$. We consider \eqref{rad} for complex $r$. Its singular points are $r_0<0<r_-<r_+<r_c$ and possibly $\infty$.
+
+\emph{Infinity.} Let $s=1/r$ and $D(s)=s^4\D=-1+(1-a^2)s^2-2Ms^3+a^2s^4$. Then \eqref{rad} is
+\[R_{ss}+\Bigl(\frac{D'}D-\frac2s\Bigr)R_s+\frac{s^4W^2-\K D}{D^2}\,R=0 .\]
+The exponents at $s=0$ are $0$ and $3$. The functions $s^4W^2$ and $D$ have no term in $s^1$, and $D'/D=O(s)$. So for $R=1+a_1s+a_2s^2+\cdots$ the equation gives $a_1=0$, then $a_2$, and at the order $s^1$, where $a_3$ drops out, it is satisfied. There is no logarithm, and every solution is analytic at $\infty$.
+
+\emph{Monodromy.} Take a base point in $(r_+,r_c)$, and for each of the four points $r_j$ a loop $\gamma_j$ that goes to $r_j$ through the upper half plane, around $r_j$ once, and back. The product of the four loops in a suitable order is a loop around $\infty$, so the product of the monodromy matrices $M_j$ in this order is $1$. Near $r_+$ and $r_c$ the function $R$ has the form $(r-r_j)^{\rho_j}\times$(analytic). So it is an eigenvector of $M_+$ and $M_c$ with eigenvalues $e^{2\pi i\rho_+}$, $e^{2\pi i\rho_c}$. The extension of $\Phi$ to $r_-<r<r_+$ is, in coordinates regular at $\Hp$, the analytic continuation of the analytic factor. So its radial function is a constant times the continuation of $R$ past $r_+$ through the upper half plane. Since $\Phi$ extends smoothly across $\CH$, the product of this function with $e^{-i\int W/\D}$ is smooth at $r_-$. The exponents of this product are $0$ and $-2i\sigma_-$. A solution that contains a logarithm or a power that is not an integer is not smooth. So the product is analytic at $r_-$, also if $2i\sigma_-$ is an integer, and the function is $(r-r_-)^{\rho_-}\times$(analytic). (The same argument justifies the form of $R$ at $r_+$ and $r_c$.) So $R$ is an eigenvector of $M_-$ with eigenvalue $e^{2\pi i\rho_-}$. Hence it is an eigenvector of $M_0$ with eigenvalue $e^{-2\pi i(\rho_-+\rho_++\rho_c)}$. The eigenvalues of $M_0$ are $e^{\pm2\pi i\rho_0}$, $\rho_0=i\sigma_0$, $\sigma_0=W(r_0)/\D'(r_0)$. So for one of the two signs
+\[\rho_-+\rho_++\rho_c\pm\rho_0=i\,(\sigma_--\sigma_++\sigma_c\pm\sigma_0)\in\Z .\]
+$W/\D$ decays like $r^{-2}$, so its residues have sum zero: $\sigma_0+\sigma_-+\sigma_++\sigma_c=0$. So the number is $-2i\sigma_+$ or $2i(\sigma_-+\sigma_c)$. By \eqref{sig} these are, up to sign, the numbers in \eqref{lattice}.
+
+\emph{The modes of Theorem~\ref{B}.} We have $W(r_j)=(\Xi m/b)g(r_j)+O(1)$. Let $t_j=g(r_j)/\D'(r_j)$. Again $t_0+t_-+t_++t_c=0$. The imaginary parts of the two numbers are, up to sign and $O(1)$, $(2\Xi m/b)\,t_+$ and $(2\Xi m/b)(t_-+t_c)=-(2\Xi m/b)(t_++t_0)$. Now $t_+>0$. Also $t_0>0$, because $r_0^2>r_c^2>ac$ and $\D$ increases through its smallest root. So neither number is real for large $m$.\qed
+
+\begin{remark} The non-smooth part of $\Phi_m$ is present but very small. In the notation of Section 2, the factor $g+S$ of $c^2\D$ is negative at $r=0$ and positive at $r_+$, so its zero is $r_-$. Hence $g(r_-)=-S(r_-)<0$, that is $\Omega_->1/b$. Also $P>0$ on $(0,r_s)$. So there is no turning point between $r_-$ and $r_+$, and geometric optics gives zero for the non-smooth part to all orders. Numerically the quotient of the coefficients of the non-smooth and the smooth part is close to $C\exp(-\pi m(\Omega_--1/b)/\kappa_-)$ with a constant $C$; for the first black hole of Table~\ref{tab} $C$ is $3.065$ for $m=2$ and $3.046$ for $m=4$. So an expansion in the interior, which \cite{Ep} considers as a way to a proof, would have to resolve exponentially small terms. The exact argument avoids this.\end{remark}
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{scc}}{Proof of the corollary}}\label{sec:CH}
+\emph{Behaviour at $\CH$.} For large $m$ the mode $\Phi_m$ is, near $\CH$ and in the coordinates $u=t-r_*$, $\varphi_u=\varphi-\int a\Xi\,dr/\D$, $r$, $\chi$, equal to
+\begin{equation}\label{sing}\Phi_m=e^{-i\omega_mu+im\varphi_u}S_m(\chi)\bigl[h_m(r)+(r-r_-)^{p_m}k_m(r)\bigr],\qquad p_m=\frac{i(\omega_m-m\Omega_-)}{\kappa_-},\end{equation}
+with $h_m,k_m$ analytic at $r_-$ and, by Theorem~\ref{Cc}, $k_m(r_-)\ne0$; $p_m$ is not real. By Theorems~\ref{A} and \ref{B} $\re p_m\to\lambda/(2\kappa_-)<\half$. Increase $m_0$ so that $\re p_m<\half$ for all $m\ge m_0$. Then $|\partial_r\Phi_m|^2$ is not integrable at any point of $\CH$.
+
+\emph{Domain of dependence.} In $r_-<r<r_+$, where $\D<0$, \eqref{metric} gives for causal curves $|dt-a\sin^2\!\theta\,d\varphi|\le\Xi\Sigma|dr|/|\D|$ and $\sin\theta\,|a\,dt-(r^2+a^2)d\varphi|\le\Xi\Sigma|dr|/\sqrt{|\D|}$. Since $\Sigma\,dt=(r^2+a^2)(dt-a\sin^2\!\theta\,d\varphi)-a\sin^2\!\theta\,(a\,dt-(r^2+a^2)d\varphi)$,
+\[|dt|\le\frac{\Xi(r^2+a^2)}{|\D|}|dr|+\frac{a\,\Xi}{\sqrt{|\D|}}|dr| .\]
+Towards the past $r$ increases and $dr_*=-\Xi(r^2+a^2)dr/|\D|$. So along past-directed causal curves $u=t-r_*$ decreases in total by at most $C_0=a\,\Xi\int_{r_-}^{r_+}dr/\sqrt{|\D|}<\infty$. First we consider large $u$, that is, $\CH$ near the future timelike infinity. The surface $\Sigma$ meets the region $\{r_-<r<r_+,\ u>u_0\}$, for $u_0$ large, only close to its intersection with $\Hp$, since $u\to\infty$ there. Let $u_1=u_0+C_0$. A past-directed causal curve that starts near $\CH$ with $u>u_1$ stays in $u>u_0$ as long as $r<r_+$. It therefore meets $\Sigma$ in $\{r<r_+,u>u_0\}$, or it leaves through $\Hp$ into the exterior region and meets $\Sigma$ there or on $\Hp$; it cannot cross $\Hc$ towards the past. It cannot come, without having met $\Sigma$, to a point $q$ with $u>u_0$ on the other part of $r=r_+$, where $u$ is finite, or to the bifurcation sphere. From $q$ a causal curve leads back to $\Sigma$ towards the future: along the generator to a smaller $u>u_0$, and then along the null line on which $u$, $\varphi_u$ and $\theta$ are constant, which meets $\Sigma$ close to $\Hp$ if $u_0$ is large; from the bifurcation sphere one goes along $\Hp$. So $q$ would lie in the future and in the past of $\Sigma$, but $\Sigma$ is acausal. The same argument shows that $\Sigma$ has no points with $u>u_0$ far from $\Hp$. So the solution at such points is determined by the data on this part $\Sigma'$ of $\Sigma$. $\Phi_m$ is smooth on the closure of $\Sigma'$, and across $\Hc$, so there are smooth data $d_m$ on $\Sigma$ that agree with those of $\Phi_m$ on $\Sigma'$. The solution $\Psi_m$ with data $d_m$ is $\Phi_m$ near $\CH\cap\{u>u_1\}$.
+
+\emph{Any open piece.} Let $O$ be given. We may make it smaller, since this makes $G$ larger, and assume that $O\subset\{u>u_2\}$ for some $u_2$. The flow $F_\tau$ of $\partial_t$ maps $\M$ to itself and adds $\tau$ to $u$; take $\tau>u_1-u_2$. Then $\Psi_m\circ F_\tau$ is a smooth solution on $\M$, and near $O$ it is $\Phi_m\circ F_\tau=e^{-i\omega_m\tau}\Phi_m$. We replace $d_m$ by the data of $e^{i\omega_m\tau}\,\Psi_m\circ F_\tau$ on $\Sigma$, for all $m\ge m_0$ with the same $\tau$.
+
+\emph{Finite combinations.} Let $\Psi=\sum c_m\Phi_m$ be a finite sum, $m\ge m_0$, not all $c_m$ zero. Let $p$ be the smallest $\re p_m$ with $c_m\ne0$. Then $\partial_r\Psi$ is the sum of
+\[(r-r_-)^{p-1}\sum_{\re p_m=p}c_m\,p_m\,k_m(r_-)\,(r-r_-)^{i\im p_m}\,e^{-i\omega_mu+im\varphi_u}S_m(\chi)\]
+and of terms that are smooth or less singular by a positive power of $r-r_-$. The functions $e^{-i\omega_mu+im\varphi_u}S_m(\chi)$ are linearly independent on every open set, and the factors $(r-r_-)^{i\im p_m}$ have modulus one. So on each open subset of $\CH$ the square of the $L^2$ norm of the sum is bounded below by a positive constant, uniformly in $r$. As $2p-2<-1$, $\Psi$ is not in $H^1_{\rm loc}$ at $O$. So the data $d_m$, $m\ge m_0$, are linearly independent modulo $G$, and $G$ has infinite codimension. If $d+\eps d_m$ and $d+\eps'd_m$ are in $G$, then so is $(\eps-\eps')d_m$, hence $\eps=\eps'$. For real data use $\re\Phi_m$; the functions with $m$ and with $-m$ are together linearly independent.
+
+\emph{Category.} Let $V$ be a compact neighbourhood in $\{r\ge r_-\}$ of a point of $O$. $G$ is contained in the union over $k\in\mathbb N$ of the sets $G_k$ of data for which the $H^1$ norm of the solution on $V\cap\{r>r_-\}$ is at most $k$. Solutions depend continuously on the data for $r>r_-$, so $G_k$ is closed. It is convex and symmetric. If it had an interior point, it would contain a neighbourhood of zero, and then every solution would be in $H^1(V)$, which is false for $d_m$. This proves Corollary~\ref{scc}.\qed
+
+\section{Equal spins in odd dimensions}\label{sec:odd}
+\subsection{Setting}
+Let $D=2n+3$ and $\mu=2M>0$. The metric is \cite{GLPP,DDRS}
+\begin{equation}\label{mp}\begin{gathered}g=-\frac fh\,dt^2+\frac{dr^2}f+r^2h\,(d\psi+\mathcal A-\Omega\,dt)^2+r^2\,d\Sigma^2_{\C P^n},\\
+f=1-r^2-\frac{\mu(1+a^2)}{r^{2n}}+\frac{\mu a^2}{r^{2n+2}},\qquad h=1+\frac{\mu a^2}{r^{2n+2}},\qquad\Omega=\frac{\mu a}{r^{2n+2}h},\end{gathered}\end{equation}
+where $(d\psi+\mathcal A)^2+d\Sigma^2_{\C P^n}$ is the round unit sphere $S^{2n+1}$. By Descartes' rule $f$ has at most three positive roots; subextremal means that there are three simple ones, $r_-<r_+<r_c$. For null geodesics along the fibres, $E=1$, $L=b$, $c=b-a$, one finds
+\begin{equation}\label{V}\dot r^2=V(r)=B^2-\frac{b^2}{r^2}+\frac{\mu c^2}{r^{2n+2}},\quad B^2=1+b^2,\qquad hV=\Bigl(1-\frac{\mu ac}{r^{2n+2}}\Bigr)^2-\frac{f\,b^2}{r^2},\qquad\dot t=\frac1f\Bigl(1-\frac{\mu ac}{r^{2n+2}}\Bigr).\end{equation}
+\emph{The orbit.} The faster null direction along the fibre has $dt/d\psi=b(r)=h\big/\bigl(\sqrt f/r+\mu a/r^{2n+2}\bigr)$, and as in Section 2 $b(r)$ has a minimum $b$ at an interior point $r_s$. There $V$ has a double zero. $V$ is a strictly convex function of $r^{-2}$ if $c\ne0$, so $V>0$ elsewhere, and as in Section 2 $r_s$ is the only critical point. For $r^2\le a^2/(1+a^2)$ one has $f>0$, by \eqref{mp}, so $r_-^2>a^2/(1+a^2)$. On $(r_+,r_c)$ then $f<1-r^2$ and $a^2f<a^2(1-r^2)<r^2$, which is $b(r)>a$. So $c>0$. The double zero gives
+\begin{equation}\label{dz}\frac{b^2}{r_s^2}=\frac{n+1}n\,B^2,\qquad\frac{\mu c^2}{r_s^{2n+2}}=\frac{B^2}n,\qquad A:=\frac{\mu ac}{r_s^{2n+2}}=1-\frac{\sqrt{f(r_s)}\,b}{r_s}\in(0,1).\end{equation}
+From $V''(r_s)=4(n+1)B^2/r_s^2$ and $\dot t=b^2/((1-A)r_s^2)$ we get
+\begin{equation}\label{lamn}\lambda=n\sqrt{\frac2{n+1}}\;\frac{1-A}{B\,r_s} .\end{equation}
+
+\subsection{\texorpdfstring{$\lambda<\kappa_-$}{lambda < kappa-}}
+Let $s=(r_s/r_-)^2>1$, $\delta=s-1$, $E_n=1+s+\dots+s^n$ and $Q=\frac1n\sum_{j=1}^njs^{n-j}$. Then $s^{n+1}-(n+1)s+n=n\delta^2Q$ and $n\delta Q=E_n-(n+1)$.
+
+\emph{Sign at $r_-$.} Let $\mathcal G=1-\mu ac/r^{2n+2}$. On $(0,r_s)$ we have $(\mathcal G-\sqrt{hV})(\mathcal G+\sqrt{hV})=fb^2/r^2$, with zeros exactly at $r_-,r_+$. At $r_+$ $\mathcal G>0$, since $b<b(r_+)=1/\Omega_+$, so the first factor vanishes there and the second is positive. For $r\to0$ the product is positive and $\mathcal G<0$, so the second factor is negative. Hence it has a zero before $r_+$, which is $r_-$, and $\mathcal G(r_-)=-\sqrt{hV}<0$. So $As^{n+1}-1=\delta Y$ with $Y=B\sqrt{Q\,h(r_-)}>0$. With $h(r_-)=1+nA^2s^{n+1}/B^2$ this gives
+\begin{equation}\label{BY}B^2=\mathcal B(Y):=\frac{Y^2}Q-\frac{n(1+\delta Y)^2}{s^{n+1}}\ \ge1,\qquad 0<Y<E_n,\qquad 1-A=\frac{\delta(E_n-Y)}{s^{n+1}} .\end{equation}
+Here $Y<E_n$ is $A<1$. Differentiating $fb^2/r^2=\mathcal G^2-hV$ at $r_-$ we find
+\[\kappa_-=\frac{n\,\delta}{s\,r_-BY\sqrt Q}\,\bigl[2QY-Y^2+\delta Q^2\mathcal B(Y)\bigr].\]
+With \eqref{lamn} the claim $\lambda<\kappa_-$ is
+\begin{equation}\label{Psi}\Psi(Y):=\varkappa\,\bigl[2QY-Y^2+\delta Q^2\mathcal B(Y)\bigr]-(E_n-Y)Y>0,\qquad\varkappa=\sqrt{\frac{n+1}{2Q}}\;s^{n+\frac12} .\end{equation}
+\emph{Reduction to one point.} $\Psi$ is a quadratic polynomial with $\Psi(0)<0$. At $Y=E_n$ the bracket is $s\,(E_n^2-(n+1)^2s^n)/(n\delta)>0$ by the inequality of the arithmetic and the geometric mean, so $\Psi(E_n)>0$. The polynomial $\mathcal B$ is convex, since $s^{n+1}>n\delta^2Q$, and $\mathcal B(0)<0$. So it has one positive zero $Y_0$, and the values allowed by \eqref{BY} satisfy $Y_0<Y<E_n$. If $\Psi(Y_0)>0$, then $\Psi>0$ on this interval: if $\Psi$ is concave, because it is positive at both ends, and if it is convex, because $\Psi(0)<0<\Psi(Y_0)$. Let
+\[\eta=\sqrt{1-\frac{1+(n+1)\delta}{s^{n+1}}}\in(0,1),\qquad\varpi=\sqrt{\frac{n(n+1)}2} .\]
+Then $Y_0=\eta/(\delta(1-\eta))$, and $\Psi(Y_0)>0$ becomes
+\begin{equation}\label{one}\frac\varpi n\,s^{n/2}\,\bigl[\eta\,(2+(n+2)\delta)-n\delta\bigr]>(n+1)\delta-\eta .\end{equation}
+\emph{The case $n=1$.} Here $\eta=\delta/s$, and \eqref{one} is $\sqrt s\,(1+2\delta)>1+2\delta$.
+
+\emph{The case $n\ge2$.} With $X=s^{n/2}$, \eqref{one} is $\eta\,[\,n+\varpi X(2+(n+2)\delta)]>\varpi\delta\,(2\varpi+nX)$. The quotient of the second and the first bracket decreases in $X$, so $X$ can be replaced by a lower bound $X_0$. Also $s^{n+1}\ge1+(n+1)\delta+\varpi^2\delta^2t$ with $t=1+\frac{(n-1)\delta}3$, hence $\eta^2\ge\varpi^2\delta^2t/(1+(n+1)\delta+\varpi^2\delta^2t)$. So it suffices that
+\begin{equation}\label{poly}t\,\bigl[\,n+\varpi X_0(2+(n+2)\delta)\bigr]^2-(2\varpi+nX_0)^2\bigl(1+(n+1)\delta+\varpi^2\delta^2t\bigr)>0\qquad(\delta>0).\end{equation}
+Take $X_0=1+\frac{n\delta}2$ for $n=2,3$ and $X_0=1+\frac{n\delta}2+\frac{n(n-2)\delta^2}8$ for $n\ge4$. With $\varpi^2=n(n+1)/2$ the left side is a polynomial in $\delta$ without constant term, whose coefficients have the form $\alpha_j(n)+\varpi\beta_j(n)$. For $n=2,3$ insert $1.732<\sqrt3<1.733$ and $2.449<\sqrt6<2.45$: the lower bounds of the five coefficients are positive. For $n=4+k$, $k\ge0$, each $\beta_j$, as a polynomial in $k$, has coefficients of one sign. We insert $0.7071\,n<\varpi<0.7072\,(n+\half)$ accordingly. The result is a polynomial in $k$ and $\delta$ with 48 terms, and \emph{all its coefficients are positive}. This exact computation (Section~\ref{sec:num}) proves \eqref{poly} for all $n\ge4$ at once, and (a) of Theorem~\ref{E}.
+
+\subsection{Modes}
+Restrict the polynomial $w_1^m$ on $\C^{n+1}$ to $S^{2n+1}$. This is a harmonic with $\ell=m$ and fibre charge $m$. The wave equation for $e^{-i\omega t}R(r)$ times this function is
+\begin{equation}\label{radn}\mathcal D(\mathcal DR')'+r^{4n+2}\Bigl[\omega^2+m^2-\frac{m^2}{r^2}+\frac{\mu(m-a\omega)^2}{r^{2n+2}}-\frac{2nm\,f}{r^2}\Bigr]R=0,\qquad\mathcal D=r^{2n+1}f .\end{equation}
+For $\omega=m/b+\nu$ the bracket is $(m/b)^2V+m\,[\frac{2\nu}b\mathcal G-\frac{2nf}{r^2}]+O(1)$. Section~\ref{sec:modes} applies with $\mathcal D$ in place of $\D$ and $Y_0=\pm r^{2n+1}\sqrt V/b$, without an angular equation. The condition at $r_s$, where $f=(1-A)^2r_s^2/b^2$, is
+\[\frac{2\nu}b(1-A)-\frac{2nf}{r_s^2}+\frac{if}{b\,r_s}\sqrt{2(n+1)}\,B=0,\qquad\text{that is}\quad\nu=(\sqrt{2n}-i)\,\frac\lambda2\]
+by \eqref{dz} and \eqref{lamn}. The $2n$ directions transverse to the fibre give the term $\sqrt{2n}$. The other steps are the same, with $e=2r^{4n+2}\mathcal G/b$, $e(r_s)>0$. This proves (b).
+
+\subsection{Five dimensions}
+Let $n=1$, $z=r^2$, $z_j=r_j^2$ and $C(z)=z^2f=-(z-z_-)(z-z_+)(z-z_c)$. The coefficient of $z^2$ gives $z_-+z_++z_c=1$.
+
+\emph{Surface gravities.} One finds $\kappa_j=|C'(z_j)|/\sqrt{z_j(z_j^2+\mu a^2)}$ and $\mu a^2=z_-z_+z_c$. Hence
+\[\frac{\kappa_+}{\kappa_-}=\frac{z_c-z_+}{z_c-z_-}\cdot\frac{z_-}{z_+}\cdot\sqrt{\frac{z_-+z_+z_c}{z_++z_-z_c}}<\frac{z_-}{z_+},\]
+since $(z_++z_-z_c)-(z_-+z_+z_c)=(z_+-z_-)(1-z_c)>0$.
+
+\emph{$\lambda<\kappa_+$.} First let $n$ be arbitrary, and now $s=(r_s/r_+)^2$, $\delta=s-1$, with $Q$, $E_n$, $\varkappa$ formed with this $s$. At $r_+$ we have $\mathcal G=+\sqrt{hV}$, so $1-As^{n+1}=\delta y$ with $y=B\sqrt{Q\,h(r_+)}\ge\sqrt Q$, and $y<1/\delta$ because $A>0$. In the same way as before $\lambda<\kappa_+$ is $\varkappa[2Qy+y^2-\delta Q^2B^2]>(E_n+y)\,y$. As $B^2\le y^2/Q$, it suffices that
+\begin{equation}\label{outer}\varkappa\,[\,2Q+y\,(1-\delta Q)]>E_n+y\qquad\text{for }\sqrt Q\le y\le1/\delta .\end{equation}
+This is linear in $y$. At $y=1/\delta$ it is $(n+1)\,s\,E_{n-1}^2>2n^2Q$. This is true, since $2nQ\le(n+1)E_{n-1}$ by Chebyshev's inequality for sums, and $sE_{n-1}>n$. At $y=\sqrt Q$ it reads
+\begin{equation}\label{rest}\sqrt{\tfrac{n+1}2}\;s^{n+\frac12}\bigl(2\sqrt Q+1-\delta Q\bigr)>n\,\delta\,Q+n+1+\sqrt Q\qquad(\delta\sqrt Q\le1).\end{equation}
+For $n=1$ we have $Q=1$, $\delta\le1$, and $s^{3/2}(3-\delta)-3-\delta\ge(1+\frac{3\delta}2)(3-\delta)-3-\delta=\frac{5\delta-3\delta^2}2>0$. This proves $\lambda<\kappa_+$ for $D=5$. For $n\ge2$ we have not proved \eqref{rest}.
+
+\emph{Smoothness at $\CH$.} In the variable $z$ equation \eqref{radn} for $n=1$ is
+\[C\,(C\,R_z)_z+\tfrac14\bigl[(\omega^2+m^2)z^3-m^2z^2+\mu(m-a\omega)^2z-2mC\bigr]R=0 .\]
+The point $z=0$ is regular, because $C(0)=\mu a^2\ne0$. The singular points are $z_-,z_+,z_c$ and $\infty$, and the exponents at $\infty$ are $0$ and $2$. So both eigenvalues of the monodromy at $\infty$ are $1$, with or without a logarithm. The exponents of the smooth solutions at $z_-,z_+,z_c$ are $\rho_j=-\frac i2(\omega-m\Omega_j)/\kappa_j$. As in the proof of Theorem~\ref{Cc}, a mode that is smooth at $\CH$ gives $\rho_-+\rho_++\rho_c\in\Z$. For other harmonics with fibre charge $m$ the constant $2m$ in the last term is replaced by $\ell(\ell+2)-m^2$, which does not change the argument.
+
+For the modes of (b) the leading term of the bracket is $(m/b)^2B^2F^2$ with $F=(z-r_s^2)\sqrt z$, and the signs at the three horizons are such that $\rho_j=\frac{imB}{2b}F(z_j)/C'(z_j)+O(1)$. Now $\sum_jF(z_j)/C'(z_j)$ is $-1$ times the second divided difference of $F$ at the three points, that is $-\half F''(\zeta)$ for some $\zeta>0$, and $F''=\frac34z^{-1/2}+\frac14r_s^2z^{-3/2}>0$. So $\im\sum\rho_j\ne0$ for large $m$. The proof of Corollary~\ref{scc} is the same; now $|dt|\le\sqrt h\,|dr|/|f|$ for causal curves with $f<0$, so one can take $C_0=0$. This proves Theorem~\ref{E}.\qed
+
+\section{Programs and numbers}\label{sec:num}
+The proofs are written out above and use a computer at one point only: the signs of the coefficients of \eqref{poly}. The programs in the accompanying repository are these.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{odd\_dimensions\_exact.py} (rational arithmetic) expands \eqref{poly} and checks the signs, and tests the identities behind \eqref{BY}, \eqref{Psi} and \eqref{outer} at 360 rational points.
+\item \texttt{photon\_orbit\_exact.py} verifies the identities of Section 2, \eqref{U} and \eqref{nu0} as identities between polynomials.
+\item \texttt{photon\_orbit\_numeric.py} (50 digits) does not use the formulas of this paper: it finds the photon orbits from the angular velocity of null directions, $\lambda$ from a second derivative and $\kappa_\pm$ from the norm of the Killing field, for 22 Kerr--de Sitter and 34 Myers--Perry--de Sitter black holes. All inequalities hold, including $\lambda<\kappa_+$ in $D=7,11,19$, where it is not proved. It also evaluates \eqref{rest} on a grid for $2\le n\le39$ and $n=100$; the left side was always larger.
+\item \texttt{modes.py} computes modes from power series.
+\end{itemize}
+Each program contains wrong statements that it must reject. Table~\ref{tab} is consistent with the error terms $O(1/m)$.
+\begin{table}[ht]\centering\small
+\begin{tabular}{rllll}\hline
+$m$&$\omega$&$m|\omega-\text{formula}|$&$-\im\omega/\kappa_-$&non-smooth/smooth\\\hline
+\multicolumn{5}{l}{Kerr--de Sitter, $M=0.12$, $a=0.11$: $\lambda/\kappa_+=0.907$, $\lambda/(2\kappa_-)=0.1623$}\\
+2&$5.964225-0.480180\,i$&0.103&0.1654&$1.0\cdot10^{-3}$\\
+4&$11.383987-0.473603\,i$&0.114&0.1631&$3.6\cdot10^{-7}$\\\hline
+\multicolumn{5}{l}{Myers--Perry--de Sitter, $D=5$, $\mu=0.05$, $a=0.09$: $\lambda/\kappa_+=0.812$, $\lambda/(2\kappa_-)=0.0901$}\\
+2&$7.519783-1.281659\,i$&0.265&0.0938&$1.5\cdot10^{-1}$\\
+4&$13.132505-1.249878\,i$&0.326&0.0915&$8.9\cdot10^{-3}$\\\hline
+\end{tabular}
+\caption{Modes compared with \eqref{omega} and \eqref{omegan}. The last column is the modulus of the quotient of the coefficients of the two parts at the Cauchy horizon.}\label{tab}
+\end{table}
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Ab} Y.~Sultan~Abylkairov, Every subextremal Kerr--de Sitter black hole with $a\ne0$ has a scalar mode with $-\kappa_-/2<\im\sigma<0$, solution of problem PC-90742, 24 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6290}; proof in \url{https://github.com/sultan11th/physics-commons-research}, folder pc-90742.
+\bibitem{Bai} X.~Bai, Scalar quasinormal modes with $-\kappa_-/2<\im\sigma<0$ for every subextremal Kerr--de Sitter black hole, solution of problem PC-90742, 24 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6310}; proof in \url{https://github.com/wwwbxy123/physics-commons-solutions}, folder pc-90742.
+\bibitem{BGM} M.~Bianchi, A.~Grillo, J.~F.~Morales, Chaos at the rim of black hole and fuzzball shadows, arXiv:2002.05574 (2020).
+\bibitem{CCDHJ} V.~Cardoso, J.~L.~Costa, K.~Destounis, P.~Hintz, A.~Jansen, Quasinormal modes and strong cosmic censorship, Phys.\ Rev.\ Lett.\ 120 (2018) 031103, arXiv:1711.10502.
+\bibitem{CM} M.~Casals, C.~I.~S.~Marinho, Glimpses of violation of strong cosmic censorship in rotating black holes, Phys.\ Rev.\ D 106 (2022) 044060, arXiv:2006.06483.
+\bibitem{CLMR} A.~Castro, J.~M.~Lapan, A.~Maloney, M.~J.~Rodriguez, Black hole scattering from monodromy, arXiv:1304.3781 (2013).
+\bibitem{CLZ} B.~Chen, S.-X.~Liu, J.-J.~Zhang, Thermodynamics of black hole horizons and Kerr/CFT correspondence, arXiv:1206.2015 (2012).
+\bibitem{Chr} D.~Christodoulou, The formation of black holes in general relativity, European Mathematical Society, Z\"urich, 2009, arXiv:0805.3880.
+\bibitem{DS} M.~Dafermos, Y.~Shlapentokh-Rothman, Rough initial data and the strength of the blue-shift instability on cosmological black holes with $\Lambda>0$, Class.\ Quantum Grav.\ 35 (2018) 195010, arXiv:1805.08764.
+\bibitem{DDG} A.~Davey, O.~J.~C.~Dias, D.~Sola~Gil, Strong cosmic censorship in Kerr--Newman--de Sitter, JHEP 07 (2024) 113, arXiv:2404.03724.
+\bibitem{DDRS} A.~Davey, O.~J.~C.~Dias, P.~Rodgers, J.~E.~Santos, Strong cosmic censorship and eigenvalue repulsions for rotating de Sitter black holes in higher-dimensions, JHEP 07 (2022) 086, arXiv:2203.13830.
+\bibitem{DERS} O.~J.~C.~Dias, F.~C.~Eperon, H.~S.~Reall, J.~E.~Santos, Strong cosmic censorship in de Sitter space, Phys.\ Rev.\ D 97 (2018) 104060, arXiv:1801.09694.
+\bibitem{Dy1} S.~Dyatlov, Asymptotic distribution of quasi-normal modes for Kerr--de Sitter black holes, Ann.\ Henri Poincar\'e 13 (2012) 1101--1166, arXiv:1101.1260.
+\bibitem{Dy2} S.~Dyatlov, Asymptotics of linear waves and resonances with applications to black holes, Commun.\ Math.\ Phys.\ 335 (2015) 1445--1485, arXiv:1305.1723.
+\bibitem{Ep} F.~C.~Eperon, Wave equations on curved spacetimes, PhD thesis, University of Cambridge, 2019.
+\bibitem{GM} E.~Gallo, T.~M\"adler, Bounds for Lyapunov exponent of circular light orbits in black holes, Eur.\ Phys.\ J.\ C 85 (2025) 299, arXiv:2412.10328.
+\bibitem{Ga} D.~Garman, Certified unique $\beta=1/2$ crossing for a transmitted Kerr--Newman--de Sitter scalar dipole, and Rotating Kerr--de Sitter scalar dipole quasinormal modes, Zenodo, 30 November 2026, doi:10.5281/zenodo.24683510 and 10.5281/zenodo.24680594.
+\bibitem{Gi} D.~Giataganas, G.~F.~Giudice, A.~Kehagias, F.~Quevedo, A.~Riotto, Black hole photon rings saturate the quantum chaos bound, arXiv:2605.29923 (2026).
+\bibitem{GLPP} G.~W.~Gibbons, H.~L\"u, D.~N.~Page, C.~N.~Pope, The general Kerr--de Sitter metrics in all dimensions, J.\ Geom.\ Phys.\ 53 (2005) 49--73, arXiv:hep-th/0404008.
+\bibitem{Gr} A.~Gruzinov, Kerr quasinormal modes and Hod's time-temperature bound, arXiv:0705.1725 (2007).
+\bibitem{Hi0} P.~Hintz, Mode stability and shallow quasinormal modes of Kerr--de Sitter black holes away from extremality, J.\ Eur.\ Math.\ Soc.\ 27 (2025) 4891--4996, arXiv:2112.14431.
+\bibitem{Hi} P.~Hintz, Mode stability for the Klein--Gordon equation on subextremal Kerr--de Sitter spacetimes, arXiv:2608.25868 (2026).
+\bibitem{HV} P.~Hintz, A.~Vasy, Analysis of linear waves near the Cauchy horizon of cosmological black holes, J.\ Math.\ Phys.\ 58 (2017) 081509, arXiv:1512.08004.
+\bibitem{Hod1} S.~Hod, Universal bound on dynamical relaxation times and black-hole quasinormal ringing, Phys.\ Rev.\ D 75 (2007) 064013, arXiv:gr-qc/0611004.
+\bibitem{Hod2} S.~Hod, Quasinormal modes and strong cosmic censorship in near-extremal Kerr--Newman--de Sitter black-hole spacetimes, Phys.\ Lett.\ B 780 (2018) 221, arXiv:1803.05443.
+\bibitem{Hod3} S.~Hod, Quasinormal resonances of rapidly-spinning Kerr black holes and the universal relaxation bound, Phys.\ Lett.\ B 823 (2021) 136733, arXiv:2202.01230.
+\bibitem{Hod4} S.~Hod, Proof of the monotonicity of the co-rotating equatorial relaxation rates of spinning Kerr black holes in the eikonal limit, Eur.\ Phys.\ J.\ C 86 (2026) 760.
+\bibitem{KZ} R.~A.~Konoplya, A.~Zhidenko, How general is the strong cosmic censorship bound for quasinormal modes?, JCAP 11 (2022) 028, arXiv:2210.04314.
+\bibitem{Li} R.~Li, Quantitative local recovery of Kerr--de Sitter parameters from high-frequency equatorial quasinormal modes, arXiv:2602.15764 (2026).
+\bibitem{LL} X.~Li, G.~Li, Chaos bound restoration and near-Nariai saturation for spinning particles in Kerr--Newman--de Sitter spacetime, arXiv:2612.27928 (2026).
+\bibitem{MSS} J.~Maldacena, S.~H.~Shenker, D.~Stanford, A bound on chaos, JHEP 08 (2016) 106, arXiv:1503.01409.
+\bibitem{Mi} F.~S.~Miguel, Interior quasinormal modes and strong cosmic censorship, Phys.\ Rev.\ D 103 (2021) 064077, arXiv:2012.10455.
+\bibitem{Ne} Neko2333OWO, A certified spectral gap and the failure of strong cosmic censorship for linear waves on an explicit Reissner--Nordstr\"om--de Sitter black hole, preprint, Zenodo, 16 November 2026, doi:10.5281/zenodo.24285820.
+\bibitem{NMLC} F.~Novaes, C.~Marinho, M.~Lencs\'es, M.~Casals, Kerr--de Sitter quasinormal modes via accessory parameter expansion, JHEP 05 (2019) 033, arXiv:1811.11912.
+\bibitem{YTYI} A.~U.~Palomino Ylla, D.~Takagi, C.-M.~Yoo, A.~Ishibashi, Quasinormal modes from local geometry around an unstable circular photon orbit, arXiv:2612.17943 (2026).
+\bibitem{PG} J.~Park, B.~Gwak, Bound on Lyapunov exponent in Kerr--Newman--de Sitter black holes by a charged particle, arXiv:2312.13075 (2023).
+\bibitem{Pe0} M.~Perreault, A quasinormal-mode free strip and linear scalar strong cosmic censorship on an open family of Reissner--Nordstr\"om--de Sitter black holes, preprint, Zenodo, 23 December 2026, doi:10.5281/zenodo.25582453.
+\bibitem{Pe} M.~Perreault, Linear scalar strong cosmic censorship for Kerr--de Sitter black holes with $\Lambda M^2=0.06$ on an explicit spin interval, preprint, Zenodo, 25 December 2026, doi:10.5281/zenodo.25620982.
+\bibitem{Pe2} M.~Perreault, Spin-2 gravitational Teukolsky mode stability for fourteen branches and linearized strong cosmic censorship on Kerr--de Sitter black holes, preprint, Zenodo, 25 December 2026, doi:10.5281/zenodo.25620868.
+\bibitem{Pe1} M.~Perreault, Spin-1 electromagnetic Teukolsky mode stability for sixteen branches and linearized strong cosmic censorship on Kerr--de Sitter black holes, preprint, 25 December 2026, \url{https://github.com/mik-tf/kerr-ds-spin1-em-scc}.
+\bibitem{PC} Physics Commons, problem PC-90742, posed by the user yuema137 on 23 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5749}.
+\bibitem{PV} O.~Petersen, A.~Vasy, Wave equations in the Kerr--de Sitter spacetime: the full subextremal range, J.\ Eur.\ Math.\ Soc.\ 27 (2025) 3497--3526, arXiv:2112.01355.
+\bibitem{RCSS} M.~Rahman, S.~Chakraborty, S.~SenGupta, A.~A.~Sen, Fate of strong cosmic censorship conjecture in presence of higher spacetime dimensions, JHEP 03 (2019) 178, arXiv:1811.08538.
+\bibitem{Ro} A.~Roussev, Quasinormal modes for a Kerr--de Sitter black hole in the eikonal limit and a generalization to Myers--Perry--de Sitter black holes with a single rotation, Gen.\ Rel.\ Grav.\ 54 (2022) 80.
+\bibitem{SGC} S.~Sarkar, S.~Gera, A.~Chowdhury, C.~Singha, S.~Mundakkal~Dasan, S.~Chakraborty, Quasinormal modes of Kerr--Newman--de Sitter black holes: Linear stability and strong cosmic censorship conjecture, arXiv:2611.09606 (2026).
+\bibitem{STU} H.~Suzuki, E.~Takasugi, H.~Umetsu, Perturbations of Kerr--de Sitter black hole and Heun's equations, Prog.\ Theor.\ Phys.\ 100 (1998) 491--505, arXiv:gr-qc/9805064.
+\end{thebibliography}
+\end{document}
